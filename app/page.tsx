@@ -29,7 +29,7 @@ export default function Home() {
     if (!supabase) return setStatus("A conexão ainda não foi configurada.");
     setStatus("Tentando entrar...");
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) setStatus("Login não realizado. Confira as credenciais e a configuração do Supabase.");
+    if (error) setStatus("Erro Supabase: " + error.message);
     else {
       setLogged(data.user.email ?? email);
       setStatus("Login realizado. Próximo passo: validar perfil e permissões.");
